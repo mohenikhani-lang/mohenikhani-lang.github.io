@@ -1,0 +1,23 @@
+MSKM Compile Pro — Licence (Freeware, All Rights Reserved)
+Copyright (c) 2026 Muhammad Shoaib Khan Marwat (MSKM), "Hunarista by MSKM". All rights reserved.
+
+1. Free use. You may use MSKM Compile Pro free of charge, online or offline, for personal
+   learning, teaching, classrooms, labs and exams.
+
+2. Not allowed without written permission from the author:
+   - copying, re-uploading or redistributing the software or any part of it as your own
+     (share the official link instead);
+   - modifying, re-branding, removing the copyright or author name, or creating derivative
+     versions of the MSKM Compile Pro interface, design, code, Roman Urdu error help,
+     examples or documentation;
+   - selling, renting or bundling it with paid products or services.
+
+3. Third-party components. The compiler engines inside (LLVM/Clang, OpenJDK javac, TeaVM,
+   CPython/Pyodide and others) belong to their own authors and are used under their own
+   open-source licences, listed in THIRD-PARTY-NOTICES.md. This licence does not limit any
+   rights those licences give you for those components.
+
+4. No warranty. The software is provided "as is", without warranty of any kind.
+   The author is not liable for any damage arising from its use.
+
+Contact / official channel: https://www.youtube.com/@hunarista

@@ -1,1 +1,243 @@
-placeholder
+<!DOCTYPE html>
+<!-- MSKM Compile Pro © 2026 Muhammad Shoaib Khan (MSKM). All rights reserved. Developed by: Muhammad Shoaib Khan. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get MSKM Compile Pro — Pricing & Licence | Hunarista by MSKM</title>
+<meta name="description" content="MSKM Compile Pro — offline C, C++, Java, Python & Web studio. Free online version, or a lifetime Pro licence for one PC. Developed by Muhammad Shoaib Khan.">
+<style>
+:root{
+  --bg:#0a0e1a;--bg2:#0f1526;--card:#131b30;--line:#243149;--ink:#eaf0ff;--mut:#9fb0d0;
+  --pur:#ac6cff;--teal:#39d6c8;--grn:#49d17a;--amber:#ffb340;--red:#ff5d6c;
+  --glow:rgba(172,108,255,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 600px at 50% -200px,#1a2240,transparent),var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:var(--teal);text-decoration:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--pur),#6d49c9);
+  display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 0 24px var(--glow)}
+.brand small{display:block;font-weight:600;color:var(--mut);font-size:11px;letter-spacing:2px}
+.nav a{color:var(--mut);margin-left:18px;font-weight:600;font-size:14px}
+.nav a:hover{color:var(--ink)}
+.sale{background:linear-gradient(90deg,rgba(172,108,255,.18),rgba(57,214,200,.14));border:1px solid var(--line);
+  border-radius:14px;padding:10px 16px;text-align:center;margin:18px 0;font-weight:700;color:var(--amber)}
+.hero{text-align:center;padding:46px 0 10px}
+.hero h1{font-size:40px;line-height:1.15;letter-spacing:-.5px}
+.hero h1 b{background:linear-gradient(90deg,var(--pur),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:680px;margin:14px auto 0;font-size:17px}
+.langs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;position:relative}
+.tier.pop{border-color:var(--pur);box-shadow:0 0 0 1px var(--pur),0 20px 60px -20px var(--glow)}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--pur);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 12px;border-radius:999px}
+.tier h3{font-size:20px}
+.tier .for{color:var(--mut);font-size:13px;margin-top:4px;min-height:34px}
+.price{margin:16px 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price .now{font-size:34px;font-weight:900}
+.price .old{color:var(--mut);text-decoration:line-through;font-size:17px}
+.price .per{color:var(--mut);font-size:13px}
+.off{display:inline-block;background:rgba(73,209,122,.15);color:var(--grn);border:1px solid rgba(73,209,122,.3);
+  font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;margin-bottom:12px}
+.feat{list-style:none;margin:10px 0 20px;flex:1}
+.feat li{padding:7px 0 7px 26px;position:relative;font-size:14.5px;border-top:1px dashed var(--line)}
+.feat li:first-child{border-top:0}
+.feat li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:900}
+.feat li.no{color:var(--mut)}
+.feat li.no::before{content:"–";color:var(--mut)}
+.btn{display:block;text-align:center;padding:13px 18px;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;border:0;width:100%}
+.btn.primary{background:linear-gradient(135deg,var(--pur),#6d49c9);color:#fff;box-shadow:0 10px 30px -10px var(--glow)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.teal{background:linear-gradient(135deg,var(--teal),#1fa699);color:#04201d}
+.how{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:28px;margin:30px 0}
+.how h2{font-size:24px;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .n{width:30px;height:30px;border-radius:9px;background:var(--pur);color:#fff;display:grid;place-items:center;font-weight:900;margin-bottom:8px}
+.step h4{font-size:15px}.step p{color:var(--mut);font-size:13px;margin-top:3px}
+.secrow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0}
+@media(max-width:860px){.secrow{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h3{font-size:19px;margin-bottom:12px}
+.pay{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.pay:first-of-type{border-top:0}
+.pay .ic{width:42px;height:42px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--teal);border:1px solid var(--line);flex:none}
+.pay b{font-size:14.5px}.pay span{color:var(--mut);font-size:13px;display:block}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:700;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";color:var(--pur);font-weight:900;margin-right:10px}
+.faq details[open] summary::before{content:"–"}
+.faq p{color:var(--mut);font-size:14px;margin-top:10px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0;text-align:center;color:var(--mut);font-size:13px}
+.note{background:rgba(255,179,64,.08);border:1px solid rgba(255,179,64,.3);color:#ffd79a;border-radius:10px;padding:10px 14px;font-size:13px;margin-top:14px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(4,7,15,.8);backdrop-filter:blur(4px);display:none;place-items:center;z-index:50;padding:18px}
+.ov.on{display:grid}
+.modal{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:520px;width:100%;padding:26px;max-height:90vh;overflow:auto}
+.modal h3{font-size:22px}.modal .x{float:right;cursor:pointer;color:var(--mut);font-size:22px;font-weight:800;line-height:1}
+.pm{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;background:var(--card)}
+.pm b{color:var(--teal)}
+.copy{font-family:ui-monospace,Menlo,monospace;background:#0a0f1e;border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.copy button{background:var(--pur);color:#fff;border:0;border-radius:7px;padding:5px 10px;font-weight:700;cursor:pointer;font-size:12px}
+.ph{color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">M</div><div>MSKM Compile Pro<small>HUNARISTA BY MSKM</small></div></div>
+    <div class="nav"><a href="#pricing">Pricing</a><a href="#how">How to buy</a><a href="#faq">FAQ</a><a href="https://mohenikhani-lang.github.io/compiler/" target="_blank">Try free</a></div>
+  </div>
+
+  <div class="sale">🚀 LAUNCH OFFER — save 43% on the lifetime Pro licence. Limited time.</div>
+
+  <div class="hero">
+    <h1>The offline <b>C, C++, Java, Python &amp; Web</b> studio for students</h1>
+    <p>Real compilers that run fully offline in your browser — no internet, no install, no setup. Built for Pakistani labs, students and teachers.</p>
+    <div class="langs">
+      <span class="chip">C · Real Clang</span><span class="chip">C++ · Real Clang</span><span class="chip">Java · real javac</span>
+      <span class="chip">Python · CPython 3</span><span class="chip">Web · HTML/CSS/JS</span><span class="chip">RAM Camera 🎥</span>
+    </div>
+  </div>
+
+  <div class="grid" id="pricing">
+    <!-- FREE -->
+    <div class="tier">
+      <h3>Free (Online)</h3>
+      <div class="for">Use it in your browser, anytime.</div>
+      <div class="price"><span class="now">Rs 0</span></div>
+      <div style="height:22px"></div>
+      <ul class="feat">
+        <li>All languages, online</li>
+        <li>RAM Camera &amp; debugger</li>
+        <li>Errors in English + Roman Urdu</li>
+        <li class="no">Works offline</li>
+        <li class="no">No ads</li>
+      </ul>
+      <a class="btn ghost" href="https://mohenikhani-lang.github.io/compiler/" target="_blank">Open free version</a>
+    </div>
+    <!-- PRO -->
+    <div class="tier pop">
+      <div class="badge">MOST POPULAR</div>
+      <h3>Pro (Offline)</h3>
+      <div class="for">Lifetime licence for 1 PC. Runs 100% offline.</div>
+      <div class="price"><span class="now">Rs 2,000</span><span class="old">Rs 3,500</span><span class="per">one-time</span></div>
+      <div class="off">SAVE Rs 1,500 · launch price</div>
+      <ul class="feat">
+        <li>Everything in Free</li>
+        <li><b>Works fully offline</b> — no internet ever</li>
+        <li>No ads, no distractions</li>
+        <li>Lifetime updates</li>
+        <li>Activates on <b>1 PC</b> (machine-locked)</li>
+      </ul>
+      <button class="btn primary" onclick="buy('Pro','Rs 2,000')">Buy Pro licence</button>
+    </div>
+    <!-- INSTITUTIONAL -->
+    <div class="tier">
+      <h3>Institutional</h3>
+      <div class="for">For schools, colleges &amp; academies — whole computer labs.</div>
+      <div class="price"><span class="now">Rs 25,000</span><span class="per">per lab</span></div>
+      <div class="off">UP TO 30 PCs PER LAB</div>
+      <ul class="feat">
+        <li>Everything in Pro</li>
+        <li>Up to 30 PCs per lab licence</li>
+        <li>Works offline — perfect for no-wifi labs</li>
+        <li>Priority support + setup help</li>
+        <li>Invoice / bank payment accepted</li>
+      </ul>
+      <button class="btn teal" onclick="buy('Institutional (per lab)','Rs 25,000')">Request lab licence</button>
+    </div>
+  </div>
+  <p style="text-align:center;color:var(--mut);font-size:13px;margin-top:-6px">🎓 Student? Ask about the student discount when you message us.</p>
+
+  <!-- HOW -->
+  <div class="how" id="how">
+    <h2>How to buy &amp; activate</h2>
+    <p style="color:var(--mut)">No card needed — pay by JazzCash, Easypaisa, bank or Payoneer, and get your licence key.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Pay</h4><p>Send the amount via JazzCash / Easypaisa / bank / Payoneer.</p></div>
+      <div class="step"><div class="n">2</div><h4>Send receipt</h4><p>WhatsApp or email us the payment screenshot.</p></div>
+      <div class="step"><div class="n">3</div><h4>Get your key</h4><p>We send your licence key + the Pro download.</p></div>
+      <div class="step"><div class="n">4</div><h4>Activate once</h4><p>Enter the key once online — it locks to that PC and then runs offline forever.</p></div>
+    </div>
+    <div class="note">🔒 Your licence activates on <b>one PC</b>. The same key will not work on a second computer — so it can't be shared.</div>
+  </div>
+
+  <div class="secrow">
+    <!-- PAYMENT METHODS -->
+    <div class="panel">
+      <h3>Payment methods</h3>
+      <div class="pay"><div class="ic">EP</div><div><b>Easypaisa</b><span>0344-8995199 · Muhammad Shoaib Khan</span><span style="font-size:12px">IBAN: PK41TMFB0000000015246253</span></div></div>
+      <div class="pay"><div class="ic">UBL</div><div><b>Bank — UBL</b><span>Muhammad Shoaib Khan · Acct 0524247071894</span><span style="font-size:12px">IBAN: PK55UNIL0109000247071894</span></div></div>
+      <div class="note">After paying, send your receipt on WhatsApp to get your key — see contact on the right.</div>
+    </div>
+    <!-- CONTACT -->
+    <div class="panel">
+      <h3>Get your licence</h3>
+      <p style="color:var(--mut);font-size:14px">Send your payment screenshot and we'll reply with your licence key and the Pro download within hours.</p>
+      <div style="margin-top:14px">
+        <div class="copy"><span>WhatsApp: 0344-8995199</span><button onclick="navigator.clipboard&&navigator.clipboard.writeText('03448995199')">Copy</button></div>
+        <a class="btn teal" style="margin-top:10px" href="https://wa.me/923448995199?text=Hi%20MSKM%2C%20I%20want%20the%20Pro%20licence.%20Here%20is%20my%20payment%20receipt." target="_blank">Message us on WhatsApp</a>
+      </div>
+      <a class="btn primary" style="margin-top:16px" href="#" onclick="buy('Pro','Rs 2,000');return false;">Start my order</a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq" style="margin-top:34px">
+    <h2 style="font-size:24px;margin-bottom:14px">Frequently asked questions</h2>
+    <div class="faq">
+      <details open><summary>Does it really work without internet?</summary><p>Yes. The Pro version runs 100% offline after activation — real C, C++, Java and Python compilers, right on your PC. Perfect for labs with no wifi or during load-shedding.</p></details>
+      <details><summary>What does "1 PC" mean?</summary><p>Your licence key activates once and locks to that computer. It keeps working offline on that PC forever. The same key will not activate on another PC, so it can't be shared.</p></details>
+      <details><summary>I changed my PC / formatted it. What now?</summary><p>No problem — message us and we'll reset your key so you can activate on your new PC. One active PC at a time.</p></details>
+      <details><summary>Do I pay again later?</summary><p>No. Pro is a one-time lifetime licence, including future updates. No monthly fees.</p></details>
+      <details><summary>Can my school get it for a whole lab?</summary><p>Yes — the Institutional licence covers up to 30 PCs per lab, with invoice/bank payment and setup help. Message us for a quote.</p></details>
+      <details><summary>Is there a refund?</summary><p>The free online version lets you try everything before buying. If activation genuinely fails and we can't fix it, we'll make it right.</p></details>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    MSKM Compile Pro — © 2026 Muhammad Shoaib Khan (MSKM). All rights reserved.<br>
+    Developed by: Muhammad Shoaib Khan · <a href="https://hunarista.blogspot.com">Hunarista by MSKM</a> · <a href="https://www.youtube.com/@hunarista" target="_blank">@hunarista</a>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="ov" id="ov" onclick="if(event.target===this)close_()">
+  <div class="modal">
+    <span class="x" onclick="close_()">×</span>
+    <h3>Order: <span id="mTier">Pro</span></h3>
+    <p style="color:var(--mut);font-size:14px;margin-top:4px">Amount: <b id="mAmt" style="color:var(--ink)">Rs 2,000</b></p>
+    <div class="pm"><b>1) Pay using any method:</b>
+      <div class="copy"><span>Easypaisa: 0344-8995199</span><button onclick="cp('03448995199')">Copy</button></div>
+      <div class="copy"><span>UBL IBAN: PK55UNIL0109000247071894</span><button onclick="cp('PK55UNIL0109000247071894')">Copy</button></div>
+      <div class="copy"><span>Easypaisa IBAN: PK41TMFB0000000015246253</span><button onclick="cp('PK41TMFB0000000015246253')">Copy</button></div>
+    </div>
+    <div class="pm"><b>2) Send your receipt</b> on WhatsApp <b>0344-8995199</b> with the message below, and we'll send your key.</div>
+    <div class="copy"><span id="waMsg">Hi MSKM, I paid for the Pro licence. Here is my receipt.</span><button onclick="cp(document.getElementById('waMsg').textContent)">Copy</button></div>
+    <a class="btn primary" style="margin-top:16px" id="waBtn" href="#" target="_blank">Open WhatsApp to send receipt</a>
+  </div>
+</div>
+
+<script>
+function buy(t,a){document.getElementById('mTier').textContent=t;document.getElementById('mAmt').textContent=a;
+  document.getElementById('waMsg').textContent='Hi MSKM, I want the '+t+' licence ('+a+'). Here is my payment receipt.';
+  var wa='923448995199';
+  document.getElementById('waBtn').href='https://wa.me/'+wa+'?text='+encodeURIComponent('Hi MSKM, I want the '+t+' licence ('+a+'). Here is my payment receipt.');
+  document.getElementById('ov').classList.add('on');}
+function close_(){document.getElementById('ov').classList.remove('on')}
+function cp(x){try{navigator.clipboard.writeText(x)}catch(e){}}
+</script>
+</body>
+</html>

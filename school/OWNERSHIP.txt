@@ -1,0 +1,8 @@
+MSKM Smart School Management System — FREE Online Demo
+© 2026 Muhammad Shoaib Khan (MSKM). All rights reserved.
+Developed by: Muhammad Shoaib Khan.
+
+This is the free, browser-only demo build: no login, no server, no cloud.
+All data is stored only in the visitor's own browser (localStorage).
+Code is obfuscated and ownership-signed. The full Pro version adds
+licensing, rental, cloud sync, multi-branch and backups.

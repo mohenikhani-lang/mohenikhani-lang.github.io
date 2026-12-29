@@ -1,1 +1,329 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSKM Apps &amp; Software — Free Online Tools &amp; Business Apps</title>
+<meta name="description" content="MSKM / Hunarista by Muhammad Shoaib Khan — free online tools (use free, ad-supported) and professional offline business software to buy or rent: School Management, Shop Management, Compile Pro and more.">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#0e1428; --card:#141c38; --card2:#18224a;
+    --ink:#eef2ff; --muted:#9fb0d8; --line:#263258;
+    --brand:#6366f1; --brand2:#22d3ee; --gold:#f5b942;
+    --free:#22c55e; --paid:#f5b942;
+    --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,rgba(99,102,241,.25),transparent 60%),
+               radial-gradient(900px 500px at -10% 10%,rgba(34,211,238,.14),transparent 55%),
+               var(--bg);
+    color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* ---- top bar ---- */
+  header.bar{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);
+    background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+  .logo .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));color:#06122a;font-weight:900}
+  .bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .bar nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:.92rem}
+  .bar nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+
+  /* ---- hero ---- */
+  .hero{padding:66px 0 30px;text-align:center}
+  .hero .eyebrow{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;
+    color:var(--brand2);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:18px 0 10px;font-weight:900;
+    background:linear-gradient(120deg,#fff,#b9c6ff 60%,#7ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{max-width:720px;margin:0 auto 26px;color:var(--muted);font-size:1.08rem}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:12px;font-weight:800;
+    border:1px solid transparent;cursor:pointer;font-size:1rem;transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-free{background:linear-gradient(135deg,#16a34a,#22c55e);color:#04210f;box-shadow:0 8px 22px rgba(34,197,94,.35)}
+  .btn-paid{background:linear-gradient(135deg,#eab308,#f5b942);color:#2b1c00;box-shadow:0 8px 22px rgba(245,185,66,.3)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-wa{background:#25D366;color:#053d1b}
+  .btn-sm{padding:9px 14px;font-size:.9rem;border-radius:10px}
+
+  /* ---- section ---- */
+  section.block{padding:40px 0}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:900}
+  .pill{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+  .pill.free{background:rgba(34,197,94,.14);color:#7ef0a6;border:1px solid rgba(34,197,94,.4)}
+  .pill.paid{background:rgba(245,185,66,.14);color:#ffd77a;border:1px solid rgba(245,185,66,.4)}
+  .pill.soon{background:rgba(159,176,216,.12);color:var(--muted);border:1px solid var(--line)}
+  .sec-sub{color:var(--muted);margin:2px 0 24px;max-width:760px}
+
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--brand),var(--brand2))}
+  .card.paidcard::before{background:linear-gradient(90deg,#eab308,#f5b942)}
+  .card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;
+    background:rgba(99,102,241,.16);border:1px solid var(--line)}
+  .card h3{font-size:1.18rem;font-weight:800}
+  .card .desc{color:var(--muted);font-size:.95rem;flex:1}
+  .tags{display:flex;gap:7px;flex-wrap:wrap}
+  .tag{font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+  .price{font-weight:800;color:var(--gold);font-size:.98rem}
+  .price small{color:var(--muted);font-weight:600;text-decoration:line-through;margin-left:6px;font-size:.82rem}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+
+  /* ---- how to buy ---- */
+  .pay{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .pay .card{gap:6px}
+  .pay .lbl{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+  .pay .val{font-weight:800;font-size:1.05rem;word-break:break-word}
+  .note{background:rgba(99,102,241,.08);border:1px dashed var(--line);border-radius:14px;padding:16px 18px;color:var(--muted);font-size:.92rem;margin-top:18px}
+
+  /* ---- work with me ---- */
+  .work{background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(34,211,238,.1));
+    border:1px solid var(--line);border-radius:24px;padding:38px;text-align:center}
+  .work h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:900;margin-bottom:8px}
+  .work p{color:var(--muted);max-width:640px;margin:0 auto 22px}
+
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:28px 0;color:var(--muted);text-align:center;font-size:.9rem}
+  footer strong{color:var(--ink)}
+  .credit{margin-top:6px;font-size:.82rem}
+  @media(max-width:560px){.hero{padding:44px 0 20px}.work{padding:26px 18px}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark">M</span> MSKM&nbsp;<span style="color:var(--muted);font-weight:600">· Hunarista</span></a>
+    <nav>
+      <a href="#free">Free Tools</a>
+      <a href="#paid">Business Software</a>
+      <a href="#mobile">Mobile Apps</a>
+      <a href="#buy">How to Buy</a>
+      <a href="#work">Work with me</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Apps &amp; Software by Muhammad Shoaib Khan</span>
+    <h1>Powerful offline-first apps.<br>Free to try online, yours to own offline.</h1>
+    <p class="sub">Use the full tools free in your browser, or get the professional offline versions for your school, shop or institution — on a simple rental or a one-time purchase. Built by MSKM: fast, private, and works with no internet.</p>
+    <div class="cta">
+      <a class="btn btn-free" href="#free">🚀 Use Free Online</a>
+      <a class="btn btn-paid" href="#paid">💼 Buy or Rent</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FREE ONLINE ================= -->
+<section class="block" id="free">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Free Online Tools</h2>
+      <span class="pill free">Free · Ad-supported</span>
+    </div>
+    <p class="sec-sub">Open these right in your browser — no download, no sign-up. They're completely free to use; the ads keep them free for everyone.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="top"><div class="ic">💻</div><span class="tag">For students</span></div>
+        <h3>MSKM Compile</h3>
+        <p class="desc">Write and run C, C++, Java, Python and web code in one clean online editor — great for students and quick practice. No setup needed.</p>
+        <div class="actions">
+          <a class="btn btn-free btn-sm" href="https://hunarista.blogspot.com/p/get-pro.html" target="_blank" rel="noopener">Open free</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ic">🧩</div><span class="tag">100+ games</span></div>
+        <h3>MSKM Brain Games</h3>
+        <p class="desc">A whole collection of brain-training and puzzle games to sharpen memory, logic and focus — free to play, fun for every age.</p>
+        <div class="actions">
+          <a class="btn btn-free btn-sm" href="https://mskmbraingames.blogspot.com" target="_blank" rel="noopener">Play free</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ic">📄</div><span class="pill soon">Online soon</span></div>
+        <h3>CV &amp; Resume Studio</h3>
+        <p class="desc">Build a professional CV from 11 ready templates — ATS/big-tech, corporate, creative, academic and executive styles — and download it instantly.</p>
+        <div class="actions">
+          <a class="btn btn-ghost btn-sm" data-link="cv-studio" href="#free">Coming online</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ic">🎨</div><span class="pill soon">Online soon</span></div>
+        <h3>Resio — Image Editor</h3>
+        <p class="desc">A professional browser image editor with beauty retouching, smart selection tools and Photoshop-style editing. Nothing to install.</p>
+        <div class="actions">
+          <a class="btn btn-ghost btn-sm" data-link="resio" href="#free">Coming online</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ic">📱</div><span class="pill soon">Online soon</span></div>
+        <h3>Phone Transfer</h3>
+        <p class="desc">Copy photos and files from your phone to your laptop fast — with no internet and no cable hassle. Frees up your phone storage in minutes.</p>
+        <div class="actions">
+          <a class="btn btn-ghost btn-sm" data-link="phone-transfer" href="#free">Coming online</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ic">🕌</div><span class="pill soon">Online soon</span></div>
+        <h3>Noor-e-Naat</h3>
+        <p class="desc">A calm devotional Naat audio player with a shared playlist and simple navigation — listen anytime, right in your browser.</p>
+        <div class="actions">
+          <a class="btn btn-ghost btn-sm" data-link="noor-e-naat" href="#free">Coming online</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAID / BUSINESS ================= -->
+<section class="block" id="paid">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Business Software — Buy or Rent</h2>
+      <span class="pill paid">Paid · Offline &amp; machine-locked</span>
+    </div>
+    <p class="sec-sub">Professional offline software for your institution or business. Try the free online demo first, then get the full offline version — rent it monthly or buy it once. Each copy is licensed to your PC.</p>
+
+    <div class="grid">
+
+      <div class="card paidcard">
+        <div class="top"><div class="ic">🏫</div><span class="tag">Schools &amp; colleges</span></div>
+        <h3>School Management System</h3>
+        <p class="desc">Students, fees, receipts, staff, classes, attendance, results and a daily Day Book — with batch receipt printing and two logins (Admin &amp; Accountant). Fully offline; your data stays on your PC.</p>
+        <div class="price">Rent · Buy · or negotiate a plan</div>
+        <div class="actions">
+          <a class="btn btn-free btn-sm" href="https://hunarista.blogspot.com/p/school-system.html" target="_blank" rel="noopener">Try free online</a>
+          <a class="btn btn-wa btn-sm" data-wa href="https://wa.me/923448995199?text=I%20want%20the%20School%20Management%20System%20(buy%2Frent)" target="_blank" rel="noopener">Buy / Rent</a>
+        </div>
+      </div>
+
+      <div class="card paidcard">
+        <div class="top"><div class="ic">🛠️</div><span class="tag">Shops &amp; repair</span></div>
+        <h3>Shop Management System Pro</h3>
+        <p class="desc">Point-of-sale, inventory, repair ticketing, bulk Excel import and thermal invoice printing for mobile &amp; accessories shops. Role-based logins, works offline.</p>
+        <div class="price">Rent · Buy · or negotiate a plan</div>
+        <div class="actions">
+          <a class="btn btn-wa btn-sm" data-wa href="https://wa.me/923448995199?text=I%20want%20the%20Shop%20Management%20System%20Pro" target="_blank" rel="noopener">Buy / Rent</a>
+        </div>
+      </div>
+
+      <div class="card paidcard">
+        <div class="top"><div class="ic">⚙️</div><span class="tag">Labs &amp; programmers</span></div>
+        <h3>MSKM Compile Pro</h3>
+        <p class="desc">The full offline compiler for C, C++, Java, Python and web — real engines, machine-locked licence. Lifetime single-PC, or an institutional licence for a whole computer lab.</p>
+        <div class="price">Rs 2,000 <small>Rs 3,500</small> · Lab: Rs 25,000</div>
+        <div class="actions">
+          <a class="btn btn-free btn-sm" href="https://hunarista.blogspot.com/p/get-pro.html" target="_blank" rel="noopener">Details &amp; pricing</a>
+          <a class="btn btn-wa btn-sm" data-wa href="https://wa.me/923448995199?text=I%20want%20MSKM%20Compile%20Pro%20licence" target="_blank" rel="noopener">Buy / Rent</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOBILE ================= -->
+<section class="block" id="mobile">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Mobile Apps</h2>
+      <span class="pill free">On Google Play</span>
+    </div>
+    <p class="sec-sub">Android apps by MSKM — download from the Google Play Store.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="top"><div class="ic">📗</div><span class="tag">Android</span></div>
+        <h3>Learn Islam</h3>
+        <p class="desc">An easy, ad-friendly Learn Islam app — clean design, authentic content, built for everyday learning on your phone.</p>
+        <div class="actions">
+          <a class="btn btn-free btn-sm" href="https://play.google.com/store/apps/details?id=com.learnislam" target="_blank" rel="noopener">Get on Play</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="top"><div class="ic">🧮</div><span class="pill soon">Coming to Play</span></div>
+        <h3>Profit Calc</h3>
+        <p class="desc">A simple, premium profit &amp; percentage calculator — enter any two of total, profit or percentage and it fills in the third automatically.</p>
+        <div class="actions">
+          <a class="btn btn-ghost btn-sm" data-link="profit-calc" href="#mobile">Coming soon</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW TO BUY ================= -->
+<section class="block" id="buy">
+  <div class="wrap">
+    <div class="sec-head"><h2>How to Buy or Rent</h2></div>
+    <p class="sec-sub">Message me on WhatsApp with the app you want. Pay by Easypaisa or bank transfer, send the screenshot, and I'll activate your licence for your PC.</p>
+    <div class="pay">
+      <div class="card">
+        <div class="lbl">Easypaisa</div>
+        <div class="val">0344&nbsp;8995199</div>
+        <div class="lbl" style="margin-top:8px">IBAN</div>
+        <div class="val" style="font-size:.86rem">PK41TMFB0000000015246253</div>
+      </div>
+      <div class="card">
+        <div class="lbl">UBL Bank — Account</div>
+        <div class="val">0524247071894</div>
+        <div class="lbl" style="margin-top:8px">IBAN</div>
+        <div class="val" style="font-size:.86rem">PK55UNIL0109000247071894</div>
+      </div>
+      <div class="card">
+        <div class="lbl">Account title</div>
+        <div class="val">Muhammad Shoaib Khan</div>
+        <div class="lbl" style="margin-top:8px">WhatsApp</div>
+        <div class="val"><a data-wa href="https://wa.me/923448995199" target="_blank" rel="noopener" style="color:#7ef0a6">0344 8995199</a></div>
+      </div>
+    </div>
+    <div class="note">🔒 <strong>How licensing works:</strong> each paid copy is locked to one PC. A rental stays active while your plan is paid; a purchase is a one-time lifetime licence for that PC. Your school or shop data stays private on your own computer — it never leaves your PC.</div>
+  </div>
+</section>
+
+<!-- ================= WORK WITH ME ================= -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="work">
+      <h2>Want custom software for your business?</h2>
+      <p>I build fast, private, offline-first apps for schools, shops and institutions — made to fit exactly how you work. Tell me what you need and let's build it together.</p>
+      <div class="cta">
+        <a class="btn btn-wa" data-wa href="https://wa.me/923448995199?text=I%20want%20to%20discuss%20a%20custom%20software%20project" target="_blank" rel="noopener">💬 Message on WhatsApp</a>
+        <a class="btn btn-ghost" href="https://hunarista.blogspot.com" target="_blank" rel="noopener">Visit Hunarista</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>MSKM · Hunarista by MSKM</strong> — Apps &amp; Software</div>
+    <div class="credit">Developed by: Muhammad Shoaib Khan</div>
+  </div>
+</footer>
+
+</body>
+</html>

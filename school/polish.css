@@ -1,0 +1,68 @@
+/*! MSKM SMS — "Clarity" polish layer. © 2026 Muhammad Shoaib Khan (MSKM).
+   Additive CSS only — refines look & readability. No markup or logic touched. */
+:root{
+  --radius-card:14px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);
+  --shadow-lg:0 10px 28px -8px rgba(16,24,40,.14),0 3px 8px -3px rgba(16,24,40,.08);
+}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.003em;}
+
+/* ---- Sidebar & nav: crisp, clear active state ---- */
+.sidebar{border-right:1px solid var(--border-color);}
+.nav-menu{gap:2px;}
+.nav-item{border-radius:10px;margin:2px 10px;padding:11px 13px;font-weight:600;color:var(--text-secondary);transition:background .15s,color .15s,box-shadow .15s;}
+.nav-item i{width:20px;text-align:center;}
+.nav-item:hover{background:var(--primary-light);color:var(--primary-color);}
+.nav-item.active{background:var(--primary-color);color:#fff;box-shadow:0 8px 18px -8px var(--primary-color);}
+.nav-item.active i{color:#fff;}
+.sidebar-logo-img,.logo{letter-spacing:-.02em;}
+
+/* ---- Headings & sections ---- */
+.header h1,.section>h1,.section>h2,.page-title{font-weight:800;letter-spacing:-.02em;}
+.main-content{padding-top:4px;}
+
+/* ---- Stat cards: tidy border, soft hover lift ---- */
+.stat-card,.fee-stat-card,.accounts-panel,.dashboard-mini-list,.chart-container,.admin-card{
+  border:1px solid var(--border-color);border-radius:var(--radius-card);box-shadow:var(--shadow);}
+.stat-card{transition:transform .16s ease,box-shadow .16s ease;}
+.stat-card:hover,.fee-stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.stat-info h3,.stat-info .value,.fee-stat-info h3{font-weight:800;letter-spacing:-.02em;}
+.stat-icon,.fee-stat-icon{border-radius:12px;}
+
+/* ---- Tables: clear headers, readable rows ---- */
+.table-container{border:1px solid var(--border-color);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow);}
+table th{text-transform:uppercase;font-size:.72rem;letter-spacing:.06em;color:var(--text-secondary);font-weight:700;border-bottom:2px solid var(--border-color);padding:12px 14px;background:var(--background);}
+table td{padding:12px 14px;border-bottom:1px solid var(--border-color);}
+table tbody tr{transition:background .12s;}
+table tbody tr:hover{background:var(--primary-light);}
+table tbody tr:last-child td{border-bottom:0;}
+
+/* ---- Form controls: bigger, clear focus ---- */
+input[type=text],input[type=number],input[type=password],input[type=email],input[type=search],input[type=date],select,textarea{
+  border:1.5px solid var(--border-color);border-radius:10px;padding:10px 12px;font-size:.95rem;background:var(--surface);color:var(--text-primary);
+  transition:border-color .15s,box-shadow .15s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary-color);box-shadow:0 0 0 3px var(--primary-light);}
+.form-group label{font-weight:600;font-size:.86rem;color:var(--text-secondary);}
+
+/* ---- Buttons: bolder primary ---- */
+.btn{border-radius:10px;font-weight:700;letter-spacing:.01em;transition:filter .15s,transform .05s,box-shadow .15s;}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:linear-gradient(135deg,var(--primary-color),var(--primary-dark));border:0;box-shadow:0 8px 18px -8px var(--primary-color);}
+.btn-primary:hover{filter:brightness(1.06);}
+.btn-secondary{border:1.5px solid var(--border-color);}
+
+/* ---- Modals ---- */
+.modal-content{border-radius:16px;box-shadow:0 28px 64px -12px rgba(16,24,40,.38);border:1px solid var(--border-color);}
+.modal-header{border-bottom:1px solid var(--border-color);}
+.modal-footer{border-top:1px solid var(--border-color);}
+
+/* ---- Login screen: premium card ---- */
+.auth-card{border-radius:18px;box-shadow:0 28px 64px -14px rgba(16,24,40,.28);border:1px solid var(--border-color);padding:34px 30px;}
+.auth-card h2{font-weight:800;letter-spacing:-.02em;}
+
+/* ---- Status pills clearer ---- */
+.fee-status-paid,.fee-status-partial,.fee-status-pending{font-weight:700;border-radius:999px;padding:3px 10px;font-size:.78rem;}
+
+/* ---- Search & empty states ---- */
+.global-search-wrap input{border-radius:12px;}
+.empty-state{color:var(--text-secondary);}

@@ -115,6 +115,32 @@
   .pill{display:inline-block;background:var(--soft);color:var(--accent2);border-radius:999px;padding:2.5px 9px;
     font-size:8.4pt;font-weight:600;margin:0 4px 4px 0}
   .pad{padding:16mm 15mm}
+  /* photo + edit-on-cv */
+  .cv-photo{width:30mm;height:30mm;border-radius:50%;background-size:cover;background-position:center;
+    border:3px solid var(--accent);margin:0 auto 7px;display:grid;place-items:center;overflow:hidden;background-color:var(--soft)}
+  .cv-photo.ph{color:var(--accent);font-size:17pt;cursor:pointer;border-style:dashed;font-weight:700}
+  .cv-photo.ph small{font-size:7pt;font-weight:600;display:block;text-align:center;line-height:1.1}
+  .L-sidebar .cv-photo{border-color:rgba(255,255,255,.7)}
+  .L-creative .head .cv-photo,.L-banner .banner .cv-photo{border-color:rgba(255,255,255,.8)}
+  .cvpage.editmode{cursor:text}
+  .cvpage.editmode [data-ed]:hover{background:rgba(99,102,241,.08);border-radius:3px}
+  .cvpage.editmode [data-ed]:focus{outline:2px solid var(--accent);outline-offset:1px;background:#fff;border-radius:3px}
+  .cvpage.editmode [data-photo]{cursor:pointer}
+  #editBtn.on{background:var(--accent,#6366f1);color:#fff;border-color:transparent}
+  #editHint{display:none;background:#eef2ff;color:#3730a3;border-bottom:1px solid #c7d2fe;
+    padding:8px 16px;font-size:13px}
+  #editHint.show{display:block}
+  @media print{#editHint{display:none !important}.cv-photo.ph{display:none !important}}
+  /* creative photo-header layout */
+  .L-creative .chead{background:var(--accent);color:#fff;padding:12mm 15mm;display:flex;gap:9mm;align-items:center}
+  .L-creative .chead .cv-photo{margin:0;width:33mm;height:33mm;flex:0 0 auto;border-color:rgba(255,255,255,.85)}
+  .L-creative .chead .cv-photo.ph{color:#fff}
+  .L-creative .chead .cv-name{color:#fff;font-size:24pt;line-height:1.05}
+  .L-creative .chead .cv-title{color:rgba(255,255,255,.92);font-weight:600;margin-top:2px}
+  .L-creative .chead .cv-contact{color:rgba(255,255,255,.9);margin-top:6px}
+  .L-creative .chead .cv-contact *{color:rgba(255,255,255,.9) !important}
+  .L-creative .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:9mm;padding:10mm 15mm 14mm}
+  .L-creative .cols>div:last-child{background:var(--soft);margin:-2mm -4mm;padding:8mm 6mm;border-radius:6px}
 
   /* layout: classic */
   .L-classic .head{text-align:center;border-bottom:2px solid var(--accent);padding-bottom:9px;margin-bottom:12px}
@@ -225,12 +251,16 @@
 <div class="topbar">
   <div class="brand"><span class="mark">M</span> CV &amp; Resume Studio <small>· by MSKM</small></div>
   <div class="top-actions">
+    <button class="btn" id="photoBtn">📷 Photo</button>
+    <button class="btn" id="editBtn">✏️ Edit on CV</button>
     <button class="btn" id="sampleBtn">Load sample</button>
     <button class="btn" id="clearBtn">Clear</button>
     <button class="btn ok" id="saveBtn">Save</button>
     <button class="btn primary" id="pdfBtn">⬇ Download PDF</button>
   </div>
 </div>
+<input type="file" id="photoFile" accept="image/*" style="display:none">
+<div id="editHint">✏️ <b>Edit mode on</b> — click any text on the CV and type to change it. Click the photo to replace it. Click “Edit on CV” again to finish.</div>
 
 <div class="tstrip" id="tstrip"><span class="lbl">Templates</span></div>
 
@@ -252,7 +282,7 @@
 
   // ---------- data ----------
   var blank={
-    name:'',title:'',email:'',phone:'',location:'',website:'',linkedin:'',summary:'',
+    name:'',title:'',email:'',phone:'',location:'',website:'',linkedin:'',summary:'',photo:'',
     experience:[], education:[], skills:[], languages:[], projects:[], certs:[]
   };
   var sample={
@@ -305,7 +335,26 @@
     {id:'cyan',     name:'Modern Cyan',        layout:'modern',  accent:'#0891b2', font:'sans'},
     {id:'emerald',  name:'Executive Emerald',  layout:'banner',  accent:'#065f46', font:'serif'},
     {id:'skyline',  name:'Sidebar Sky',        layout:'sidebar', accent:'#2563eb', font:'sans'},
-    {id:'ink',      name:'Minimal Ink',        layout:'minimal', accent:'#0f172a', font:'serif'}
+    {id:'ink',      name:'Minimal Ink',        layout:'minimal', accent:'#0f172a', font:'serif'},
+    /* ---- photo-forward designs (click photo to upload) ---- */
+    {id:'phpro',    name:'Photo Pro Blue',     layout:'creative',accent:'#1d4ed8', font:'sans', photo:true},
+    {id:'phexec',   name:'Photo Executive',    layout:'creative',accent:'#0f172a', font:'serif',photo:true},
+    {id:'phcreat',  name:'Photo Creative',     layout:'creative',accent:'#9333ea', font:'sans', photo:true},
+    {id:'phrose',   name:'Photo Rose',         layout:'creative',accent:'#db2777', font:'sans', photo:true},
+    {id:'phamber',  name:'Photo Amber',        layout:'creative',accent:'#d97706', font:'sans', photo:true},
+    {id:'phteal',   name:'Photo Teal',         layout:'creative',accent:'#0d9488', font:'sans', photo:true},
+    {id:'tealpro',  name:'Teal Profile',       layout:'sidebar', accent:'#0f766e', font:'sans', photo:true},
+    {id:'crimpro',  name:'Crimson Profile',    layout:'sidebar', accent:'#b91c1c', font:'sans', photo:true},
+    {id:'forestpro',name:'Forest Profile',     layout:'sidebar', accent:'#166534', font:'serif',photo:true},
+    {id:'slatepro', name:'Slate Profile',      layout:'sidebar', accent:'#334155', font:'sans', photo:true},
+    {id:'violpro',  name:'Violet Profile',     layout:'sidebar', accent:'#6d28d9', font:'sans', photo:true},
+    {id:'ambpro',   name:'Amber Profile',      layout:'sidebar', accent:'#c2410c', font:'sans', photo:true},
+    {id:'navyban',  name:'Navy Portrait',      layout:'banner',  accent:'#1e3a8a', font:'sans', photo:true},
+    {id:'violban',  name:'Violet Banner',      layout:'banner',  accent:'#6d28d9', font:'sans', photo:true, grad:true},
+    {id:'tealban',  name:'Teal Banner',        layout:'banner',  accent:'#0d9488', font:'sans', photo:true},
+    {id:'bronzeban',name:'Bronze Executive',   layout:'banner',  accent:'#92400e', font:'serif',photo:true},
+    {id:'skyban',   name:'Sky Banner',         layout:'banner',  accent:'#0284c7', font:'sans', photo:true, grad:true},
+    {id:'roseban',  name:'Rose Banner',        layout:'banner',  accent:'#be185d', font:'sans', photo:true}
   ];
   var curTpl = load(TSTORE) || 'blue';
 
@@ -392,8 +441,14 @@
     return '<section><div class="sec-h">Languages</div><div>'+
       d.languages.map(function(l){return '<span class="pill">'+esc(l.name||'')+(nz(l.level)?' · '+esc(l.level):'')+'</span>';}).join('')+'</div></section>';
   }
+  var showPhoto=false; // set per-template in renderCV
+  function photoEl(d){
+    if(nz(d.photo))return '<div class="cv-photo" data-photo contenteditable="false" style="background-image:url('+d.photo+')"></div>';
+    return '<div class="cv-photo ph" data-photo contenteditable="false">＋<small>Add<br>photo</small></div>';
+  }
   function headHTML(d){
-    return '<div class="cv-name">'+(esc(d.name)||'Your Name')+'</div>'+
+    return ((nz(d.photo)||showPhoto)?photoEl(d):'')+
+      '<div class="cv-name">'+(esc(d.name)||'Your Name')+'</div>'+
       (nz(d.title)?'<div class="cv-title">'+esc(d.title)+'</div>':'')+
       '<div class="cv-contact">'+contactParts(d)+'</div>';
   }
@@ -435,7 +490,7 @@
       '<div>'+eduHTML(d)+skillsPills(d)+certHTML(d)+langsInline(d)+'</div></div></div>';
   }
   function L_sidebar(d,rev){
-    var aside='<div class="aside"><div class="avatar">'+esc(initials(d))+'</div>'+
+    var aside='<div class="aside">'+photoEl(d)+
       '<div class="sec-h">Contact</div>'+
       (nz(d.email)?'<div class="contact-i">'+esc(d.email)+'</div>':'')+
       (nz(d.phone)?'<div class="contact-i">'+esc(d.phone)+'</div>':'')+
@@ -460,6 +515,15 @@
       '<div class="cols"><div>'+summaryHTML(d)+expHTML(d)+projHTML(d)+'</div>'+
       '<div>'+eduHTML(d)+skillsPills(d)+certHTML(d)+langsInline(d)+'</div></div></div>';
   }
+  function L_creative(d){
+    var head='<div class="chead">'+photoEl(d)+'<div class="cmeta">'+
+      '<div class="cv-name">'+(esc(d.name)||'Your Name')+'</div>'+
+      (nz(d.title)?'<div class="cv-title">'+esc(d.title)+'</div>':'')+
+      '<div class="cv-contact">'+contactParts(d)+'</div></div></div>';
+    return '<div class="L-creative">'+head+
+      '<div class="cols"><div>'+summaryHTML(d)+expHTML(d)+projHTML(d)+'</div>'+
+      '<div>'+eduHTML(d)+skillsPills(d)+langsInline(d)+certHTML(d)+'</div></div></div>';
+  }
 
   function layoutHTML(tpl,d){
     switch(tpl.layout){
@@ -470,6 +534,7 @@
       case 'compact': return L_compact(d);
       case 'sidebar': return L_sidebar(d,tpl.rev);
       case 'banner': return L_banner(d,tpl.grad);
+      case 'creative': return L_creative(d);
       default: return L_classic(d);
     }
   }
@@ -482,9 +547,12 @@
   function renderCV(){
     var tpl=templates.filter(function(t){return t.id===curTpl;})[0]||templates[0];
     var page=document.getElementById('cv-page');
-    page.className='cvpage L-'+tpl.layout;
+    showPhoto=!!tpl.photo;
+    var em=page.classList.contains('editmode');
+    page.className='cvpage L-'+tpl.layout+(em?' editmode':'');
     applyVars(page,tpl);
     page.innerHTML=layoutHTML(tpl,data);
+    if(em)page.setAttribute('contenteditable','true');
   }
 
   function selectTpl(id){
@@ -519,7 +587,7 @@
       var card=document.createElement('div');card.className='thumb';card.setAttribute('data-id',t.id);
       var frame=document.createElement('div');frame.className='frame'+(t.id===curTpl?' active':'');
       var mini=document.createElement('div');mini.className='cvpage mini L-'+t.layout;
-      applyVars(mini,t);mini.innerHTML=layoutHTML(t,data);
+      applyVars(mini,t);showPhoto=!!t.photo;mini.innerHTML=layoutHTML(t,data);
       frame.appendChild(mini);card.appendChild(frame);
       var nm=document.createElement('div');nm.className='nm';nm.textContent=t.name;card.appendChild(nm);
       card.onclick=function(){selectTpl(t.id);closeMega();};
@@ -629,6 +697,52 @@
   document.getElementById('clearBtn').onclick=function(){if(confirm('Clear all fields?')){data=clone(blank);buildEditor();renderCV();}};
   document.getElementById('saveBtn').onclick=function(){save(STORE,data);var b=this;b.textContent='✓ Saved';setTimeout(function(){b.textContent='Save';},1200);};
   document.getElementById('pdfBtn').onclick=function(){window.print();};
+
+  // ---------- photo upload (click button or the photo on the CV) ----------
+  var photoFile=document.getElementById('photoFile');
+  function setPhoto(url){
+    data.photo=url;
+    var els=document.querySelectorAll('#cv-page [data-photo]');
+    if(!els.length){renderCV();return;}
+    Array.prototype.forEach.call(els,function(el){
+      el.classList.remove('ph');el.innerHTML='';el.style.backgroundImage='url('+url+')';
+    });
+  }
+  function pickPhoto(){photoFile.value='';photoFile.click();}
+  document.getElementById('photoBtn').onclick=pickPhoto;
+  photoFile.onchange=function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=440,w=img.width,h=img.height;
+        if(w>h&&w>max){h=Math.round(h*max/w);w=max;}else if(h>=w&&h>max){w=Math.round(w*max/h);h=max;}
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        try{c.getContext('2d').drawImage(img,0,0,w,h);setPhoto(c.toDataURL('image/jpeg',0.88));}
+        catch(e){setPhoto(r.result);}
+      };
+      img.onerror=function(){setPhoto(r.result);};
+      img.src=r.result;
+    };
+    r.readAsDataURL(f);
+  };
+  document.getElementById('cv-page').addEventListener('click',function(ev){
+    var t=ev.target;while(t&&t!==this&&!(t.getAttribute&&t.hasAttribute('data-photo')))t=t.parentNode;
+    if(t&&t!==this&&t.hasAttribute('data-photo')){ev.preventDefault();pickPhoto();}
+  });
+
+  // ---------- edit-on-CV mode (change any text directly on the page) ----------
+  var editOn=false;
+  document.getElementById('editBtn').onclick=function(){
+    editOn=!editOn;
+    var page=document.getElementById('cv-page');
+    page.classList.toggle('editmode',editOn);
+    if(editOn)page.setAttribute('contenteditable','true');else page.removeAttribute('contenteditable');
+    this.classList.toggle('on',editOn);
+    document.getElementById('editHint').classList.toggle('show',editOn);
+  };
+
   window.addEventListener('beforeunload',function(){save(STORE,data);});
 
   // ---------- init ----------

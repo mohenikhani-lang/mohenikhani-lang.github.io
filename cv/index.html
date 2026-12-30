@@ -48,7 +48,27 @@
   .main{display:flex;height:calc(100vh - 58px - 49px)}
   .editor{width:380px;flex:0 0 380px;background:var(--panel);border-right:1px solid var(--line);
     overflow-y:auto;padding:16px}
-  .stage{flex:1;overflow:auto;background:#424a5e;padding:26px;display:flex;justify-content:center;align-items:flex-start}
+  .stage{flex:1;overflow:auto;background:#424a5e;padding:26px;display:flex;justify-content:center;align-items:flex-start;position:relative}
+
+  /* browse-all button in strip */
+  .browseBtn{flex:0 0 auto;border:1px solid var(--brand);background:rgba(99,102,241,.14);color:#fff;
+    padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+  .browseBtn:hover{background:rgba(99,102,241,.3)}
+
+  /* mega thumbnail menu */
+  .mega{position:absolute;inset:0;background:rgba(12,16,26,.98);z-index:60;overflow-y:auto;padding:22px 26px 40px;display:none}
+  .mega.open{display:block}
+  .mega .mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;position:sticky;top:-22px;background:rgba(12,16,26,.98);padding:8px 0 12px;z-index:2}
+  .mega .mhead h3{font-size:1.15rem;font-weight:800}
+  .mega .mhead .sub{color:var(--muted);font-size:.82rem}
+  .mega .grid{display:grid;grid-template-columns:repeat(auto-fill,200px);justify-content:center;gap:22px}
+  .thumb{width:200px;cursor:pointer}
+  .thumb .frame{width:200px;height:283px;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:#fff;position:relative;transition:.12s}
+  .thumb:hover .frame{border-color:var(--brand);transform:translateY(-3px)}
+  .thumb .frame.active{border-color:var(--brand);box-shadow:0 0 0 3px rgba(99,102,241,.5)}
+  .thumb .frame.active:after{content:"✓ Selected";position:absolute;left:0;right:0;bottom:0;background:var(--brand2);color:#fff;font-size:11px;font-weight:700;text-align:center;padding:3px}
+  .thumb .mini{width:794px;height:1123px;transform:scale(.2519);transform-origin:top left;position:absolute;top:0;left:0;pointer-events:none}
+  .thumb .nm{text-align:center;font-size:.83rem;margin-top:8px;color:var(--ink);font-weight:600}
 
   /* editor form */
   .grp{margin-bottom:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
@@ -71,17 +91,17 @@
 
   /* ---------- CV PAGE (A4) ---------- */
   .page-wrap{box-shadow:0 12px 40px rgba(0,0,0,.4);}
-  #cv-page{
+  .cvpage{
     width:210mm;min-height:297mm;background:#fff;color:#20242c;
     --accent:#2563eb;--accent2:#1e40af;--soft:#eef2ff;--pageink:#20242c;--mut:#5b6472;
     --ff:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
     font-family:var(--ff);font-size:10.3pt;line-height:1.42;position:relative;
   }
-  #cv-page *{box-sizing:border-box}
-  #cv-page a{color:inherit;text-decoration:none}
-  #cv-page h1,#cv-page h2,#cv-page h3{line-height:1.15}
-  #cv-page ul{margin:4px 0 0 0;padding-left:16px}
-  #cv-page li{margin-bottom:2.5px}
+  .cvpage *{box-sizing:border-box}
+  .cvpage a{color:inherit;text-decoration:none}
+  .cvpage h1,.cvpage h2,.cvpage h3{line-height:1.15}
+  .cvpage ul{margin:4px 0 0 0;padding-left:16px}
+  .cvpage li{margin-bottom:2.5px}
   .cv-name{font-size:25pt;font-weight:800;letter-spacing:.3px}
   .cv-title{font-size:12pt;color:var(--accent);font-weight:600;margin-top:1px}
   .cv-contact{font-size:9pt;color:var(--mut)}
@@ -217,7 +237,11 @@
 <div class="main">
   <div class="editor" id="editor"><!-- form injected --></div>
   <div class="stage">
-    <div class="page-wrap"><div id="cv-page"></div></div>
+    <div class="page-wrap"><div id="cv-page" class="cvpage"></div></div>
+    <div class="mega" id="mega">
+      <div class="mhead"><div><h3>Choose a template</h3><div class="sub">28 professional designs — click one to use it</div></div><button class="btn" id="megaClose">✕ Close</button></div>
+      <div class="grid" id="megaGrid"></div>
+    </div>
   </div>
 </div>
 
@@ -437,42 +461,75 @@
       '<div>'+eduHTML(d)+skillsPills(d)+certHTML(d)+langsInline(d)+'</div></div></div>';
   }
 
+  function layoutHTML(tpl,d){
+    switch(tpl.layout){
+      case 'modern': return L_modern(d);
+      case 'minimal': return L_minimal(d);
+      case 'elegant': return L_elegant(d);
+      case 'timeline': return L_timeline(d);
+      case 'compact': return L_compact(d);
+      case 'sidebar': return L_sidebar(d,tpl.rev);
+      case 'banner': return L_banner(d,tpl.grad);
+      default: return L_classic(d);
+    }
+  }
+  function applyVars(el,tpl){
+    el.style.setProperty('--accent',tpl.accent);
+    el.style.setProperty('--accent2',shade(tpl.accent,-28));
+    el.style.setProperty('--soft',tint(tpl.accent));
+    el.style.setProperty('--ff',fontFor(tpl.font));
+  }
   function renderCV(){
     var tpl=templates.filter(function(t){return t.id===curTpl;})[0]||templates[0];
     var page=document.getElementById('cv-page');
-    page.className='L-'+tpl.layout;
-    page.style.setProperty('--accent',tpl.accent);
-    page.style.setProperty('--accent2',shade(tpl.accent,-28));
-    page.style.setProperty('--soft',tint(tpl.accent));
-    page.style.setProperty('--ff',fontFor(tpl.font));
-    var html;
-    switch(tpl.layout){
-      case 'classic': html=L_classic(data); break;
-      case 'modern': html=L_modern(data); break;
-      case 'minimal': html=L_minimal(data); break;
-      case 'elegant': html=L_elegant(data); break;
-      case 'timeline': html=L_timeline(data); break;
-      case 'compact': html=L_compact(data); break;
-      case 'sidebar': html=L_sidebar(data,tpl.rev); break;
-      case 'banner': html=L_banner(data,tpl.grad); break;
-      default: html=L_classic(data);
-    }
-    page.innerHTML=html;
+    page.className='cvpage L-'+tpl.layout;
+    applyVars(page,tpl);
+    page.innerHTML=layoutHTML(tpl,data);
+  }
+
+  function selectTpl(id){
+    curTpl=id;save(TSTORE,curTpl);renderCV();
+    Array.prototype.forEach.call(document.querySelectorAll('#tstrip .tchip'),function(c){c.classList.toggle('active',c.getAttribute('data-id')===id);});
+    Array.prototype.forEach.call(document.querySelectorAll('#megaGrid .thumb'),function(th){th.querySelector('.frame').classList.toggle('active',th.getAttribute('data-id')===id);});
+    // make sure the active chip is visible in the strip
+    var ac=document.querySelector('#tstrip .tchip.active');if(ac&&ac.scrollIntoView)ac.scrollIntoView({inline:'center',block:'nearest'});
   }
 
   // ---------- template strip ----------
   function buildStrip(){
     var strip=document.getElementById('tstrip');
+    var browse=document.createElement('button');
+    browse.className='browseBtn';browse.innerHTML='▦ Browse all 28 templates';
+    browse.onclick=openMega;
+    strip.appendChild(browse);
     templates.forEach(function(t){
       var b=document.createElement('button');
       b.className='tchip'+(t.id===curTpl?' active':'');
+      b.setAttribute('data-id',t.id);
       b.innerHTML='<span class="dot" style="background:'+t.accent+'"></span>'+esc(t.name);
-      b.onclick=function(){curTpl=t.id;save(TSTORE,curTpl);
-        Array.prototype.forEach.call(strip.querySelectorAll('.tchip'),function(c){c.classList.remove('active');});
-        b.classList.add('active');renderCV();};
+      b.onclick=function(){selectTpl(t.id);};
       strip.appendChild(b);
     });
   }
+
+  // ---------- mega thumbnail menu ----------
+  function buildMega(){
+    var grid=document.getElementById('megaGrid');grid.innerHTML='';
+    templates.forEach(function(t){
+      var card=document.createElement('div');card.className='thumb';card.setAttribute('data-id',t.id);
+      var frame=document.createElement('div');frame.className='frame'+(t.id===curTpl?' active':'');
+      var mini=document.createElement('div');mini.className='cvpage mini L-'+t.layout;
+      applyVars(mini,t);mini.innerHTML=layoutHTML(t,data);
+      frame.appendChild(mini);card.appendChild(frame);
+      var nm=document.createElement('div');nm.className='nm';nm.textContent=t.name;card.appendChild(nm);
+      card.onclick=function(){selectTpl(t.id);closeMega();};
+      grid.appendChild(card);
+    });
+  }
+  function openMega(){buildMega();document.getElementById('mega').classList.add('open');}
+  function closeMega(){document.getElementById('mega').classList.remove('open');}
+  document.getElementById('megaClose').onclick=closeMega;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMega();});
 
   // ---------- editor form ----------
   function field(label,key,ph,type){

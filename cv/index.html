@@ -230,6 +230,33 @@
   .L-twocol .t-left h4:first-child,.L-twocol .t-right h4:first-child{margin-top:0}
   .L-twocol .t-left .sk span{color:#334}
   .L-twocol .t-left .sk .bar{background:var(--soft)}
+  /* G — L-hello (gradient greeting) */
+  .L-hello{background:#fff}
+  .L-hello .h-top{display:flex;gap:7mm;align-items:center;padding:13mm 12mm;color:#fff;background:linear-gradient(120deg,var(--accent),var(--side))}
+  .L-hello .h-top .cv-photo{width:40mm;height:40mm;flex:0 0 auto;border-color:rgba(255,255,255,.85)}
+  .L-hello .h-hi{font-family:Georgia,'Brush Script MT',cursive;font-style:italic;font-size:34pt;line-height:1}
+  .L-hello .h-im{font-size:17pt;font-weight:300;margin-top:3px}
+  .L-hello .h-title{letter-spacing:2px;text-transform:uppercase;font-size:9pt;opacity:.92;margin-top:5px}
+  .L-hello .h-sum{font-size:8.7pt;opacity:.92;margin-top:6px;max-width:105mm}
+  .L-hello .h-body{padding:11mm 12mm}
+  .L-hello .h-cols{display:grid;grid-template-columns:38% 62%;gap:9mm}
+  .L-hello h4{color:var(--accent2);text-transform:uppercase;letter-spacing:.5px;font-size:11pt;border-bottom:2px solid var(--accent);padding-bottom:3px;margin:0 0 3mm;font-weight:800}
+  .L-hello h4:not(:first-child){margin-top:6mm}
+  .L-hello .u-bl .sk span{color:#334}.L-hello .u-bl .sk .bar{background:var(--soft)}
+  /* H — L-geo (geometric angled corners) */
+  .L-geo{position:relative;overflow:hidden;background:#fff}
+  .L-geo .geo-c1{position:absolute;top:0;right:0;width:42%;height:30mm;background:var(--accent);clip-path:polygon(100% 0,100% 100%,18% 0)}
+  .L-geo .geo-c2{position:absolute;bottom:0;left:0;width:42%;height:27mm;background:var(--side);clip-path:polygon(0 0,0 100%,82% 100%)}
+  .L-geo .g2-head{display:flex;gap:7mm;align-items:center;padding:13mm 12mm 5mm;position:relative;z-index:2}
+  .L-geo .g2-head .cv-photo{width:37mm;height:37mm;flex:0 0 auto;border-color:var(--accent)}
+  .L-geo .g2-name{font-size:25pt;font-weight:800;color:#1f2733;line-height:1.05}
+  .L-geo .g2-title{letter-spacing:3px;text-transform:uppercase;color:var(--accent2);font-size:9.5pt;margin-top:4px}
+  .L-geo .g2-cols{display:grid;grid-template-columns:36% 64%;gap:9mm;padding:4mm 12mm 16mm;position:relative;z-index:2}
+  .L-geo h5{text-transform:uppercase;letter-spacing:.5px;font-size:10pt;color:var(--accent2);margin:6mm 0 3mm;font-weight:800;border-bottom:1px solid #e3e6ea;padding-bottom:3px}
+  .L-geo .g2-left h5:first-child{margin-top:0}
+  .L-geo h3{text-transform:uppercase;letter-spacing:.5px;color:#1f2733;font-size:12pt;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:2px;margin:6mm 0 3mm;font-weight:800}
+  .L-geo .g2-right h3:first-child{margin-top:0}
+  .L-geo .g2-left .sk span{color:#334}.L-geo .g2-left .sk .bar{background:var(--soft)}
   /* contrast fixes on coloured sidebars */
   .L-curve .u-side .sk .bar i,.L-split .p-side .sk .bar i{background:#fff}
   .L-cards .c-right .det,.L-cards .c-right .co{color:rgba(255,255,255,.78)}
@@ -349,7 +376,8 @@
     <button class="btn" id="sampleBtn">Load sample</button>
     <button class="btn" id="clearBtn">Clear</button>
     <button class="btn ok" id="saveBtn">Save</button>
-    <button class="btn primary" id="pdfBtn">⬇ Download PDF</button>
+    <button class="btn primary" id="dlBtn">⬇ Download</button>
+    <button class="btn" id="pdfBtn">🖨 PDF</button>
   </div>
 </div>
 <input type="file" id="photoFile" accept="image/*" style="display:none">
@@ -469,7 +497,13 @@
     {id:'martinez',  name:'Two-Column · Blue',   layout:'twocol',accent:'#2563eb', side:'#2563eb', font:'sans', photo:true},
     {id:'martinteal',name:'Two-Column · Teal',   layout:'twocol',accent:'#0d9488', side:'#0d9488', font:'sans', photo:true},
     {id:'martingray',name:'Two-Column · Charcoal',layout:'twocol',accent:'#334155',side:'#334155', font:'serif',photo:true},
-    {id:'sanchez',   name:'Two-Column · Amber',  layout:'twocol',accent:'#b45309', side:'#b45309', font:'serif',photo:true}
+    {id:'sanchez',   name:'Two-Column · Amber',  layout:'twocol',accent:'#b45309', side:'#b45309', font:'serif',photo:true},
+    {id:'hello',     name:'Hello Gradient · Purple',layout:'hello',accent:'#7c3aed', side:'#db2777', font:'sans', photo:true},
+    {id:'helloblue', name:'Hello Gradient · Ocean', layout:'hello',accent:'#2563eb', side:'#06b6d4', font:'sans', photo:true},
+    {id:'hellosun',  name:'Hello Gradient · Sunset',layout:'hello',accent:'#db2777', side:'#f59e0b', font:'sans', photo:true},
+    {id:'geo',       name:'Geometric · Blue',    layout:'geo',   accent:'#1d4ed8', side:'#0f172a', font:'sans', photo:true},
+    {id:'geoamber',  name:'Geometric · Amber',   layout:'geo',   accent:'#f59e0b', side:'#1f2937', font:'sans', photo:true},
+    {id:'geoteal',   name:'Geometric · Teal',    layout:'geo',   accent:'#0d9488', side:'#0f172a', font:'sans', photo:true}
   ];
   var curTpl = load(TSTORE) || 'blue';
 
@@ -779,8 +813,44 @@
       '</div></div>';
   }
 
+  // G) Purple gradient "Hello I'm" header (Olivia Wilson style)
+  function L_hello(d){
+    return '<div class="h-top">'+photoEl(d)+
+      '<div class="h-greet"><div class="h-hi">Hello!</div><div class="h-im">I\u2019m '+(esc(d.name)||'Your Name')+'</div>'+
+      (nz(d.title)?'<div class="h-title">'+esc(d.title)+'</div>':'')+
+      (nz(d.summary)?'<p class="h-sum">'+esc(d.summary)+'</p>':'')+'</div></div>'+
+      '<div class="h-body"><div class="h-cols"><div>'+
+      (d.education.length?'<h4>Education</h4>'+eduItems(d):'')+
+      (d.skills.length?'<h4>Skills</h4><div class="u-bl">'+skillBars2(d)+'</div>':'')+
+      (d.languages.length?'<h4>Languages</h4><div class="u-bl">'+langItems(d)+'</div>':'')+
+      '</div><div>'+
+      (d.experience.length?'<h4>Experience</h4>'+expItems(d):'')+
+      (d.projects.length?'<h4>Projects</h4>'+projItems(d):'')+
+      (d.certs.length?'<h4>Certifications</h4>'+certItems(d):'')+
+      '</div></div></div>';
+  }
+  // H) Geometric angled-corner design (Julian Robert / Adeline Palmerston style)
+  function L_geo(d){
+    return '<div class="geo-c1"></div><div class="geo-c2"></div>'+
+      '<div class="g2-head">'+photoEl(d)+'<div class="g2-meta"><div class="g2-name">'+(esc(d.name)||'Your Name')+'</div>'+
+      (nz(d.title)?'<div class="g2-title">'+esc(d.title)+'</div>':'')+'</div></div>'+
+      '<div class="g2-cols"><div class="g2-left">'+
+      '<h5>Contact</h5><div class="u-ct">'+contactRows(d)+'</div>'+
+      (d.skills.length?'<h5>Skills</h5><div class="u-bl">'+skillBars2(d)+'</div>':'')+
+      (d.education.length?'<h5>Education</h5>'+eduItems(d):'')+
+      (d.languages.length?'<h5>Languages</h5><div class="u-bl">'+langItems(d)+'</div>':'')+
+      '</div><div class="g2-right">'+
+      (nz(d.summary)?'<h3>Profile</h3><p>'+esc(d.summary)+'</p>':'')+
+      (d.experience.length?'<h3>Work Experience</h3>'+expItems(d):'')+
+      (d.projects.length?'<h3>Projects</h3>'+projItems(d):'')+
+      (d.certs.length?'<h3>Certifications</h3>'+certItems(d):'')+
+      '</div></div>';
+  }
+
   function layoutHTML(tpl,d){
     switch(tpl.layout){
+      case 'hello': return L_hello(d);
+      case 'geo': return L_geo(d);
       case 'gold': return L_gold(d);
       case 'cards': return L_cards(d);
       case 'curve': return L_curve(d);
@@ -963,6 +1033,39 @@
   document.getElementById('sampleBtn').onclick=function(){data=clone(sample);buildEditor();renderCV();};
   document.getElementById('clearBtn').onclick=function(){if(confirm('Clear all fields?')){data=clone(blank);buildEditor();renderCV();}};
   document.getElementById('saveBtn').onclick=function(){save(STORE,data);var b=this;b.textContent='✓ Saved';setTimeout(function(){b.textContent='Save';},1200);};
+  // ---------- one-click automatic download (PNG, offline, no libraries) ----------
+  function cvFileName(ext){return ((data.name||'resume').trim().replace(/[^\w]+/g,'_')||'resume')+'_CV.'+ext;}
+  function downloadCV(){
+    var page=document.getElementById('cv-page');
+    var w=Math.round(page.getBoundingClientRect().width);
+    var h=Math.round(page.scrollHeight);
+    var css='';Array.prototype.forEach.call(document.querySelectorAll('style'),function(s){css+=s.textContent;});
+    var clone=page.cloneNode(true);
+    clone.classList.remove('editmode');clone.removeAttribute('contenteditable');
+    Array.prototype.forEach.call(clone.querySelectorAll('.cv-photo.ph'),function(e){e.parentNode&&e.parentNode.removeChild(e);});
+    Array.prototype.forEach.call(clone.querySelectorAll('[contenteditable]'),function(e){e.removeAttribute('contenteditable');});
+    var xml=new XMLSerializer().serializeToString(clone);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+
+      '<foreignObject x="0" y="0" width="'+w+'" height="'+h+'">'+
+      '<div xmlns="http://www.w3.org/1999/xhtml"><style>'+css+'</style>'+xml+'</div>'+
+      '</foreignObject></svg>';
+    var img=new Image();
+    img.onload=function(){
+      var scale=2,c=document.createElement('canvas');c.width=w*scale;c.height=h*scale;
+      var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.scale(scale,scale);ctx.drawImage(img,0,0);
+      try{
+        c.toBlob(function(blob){
+          if(!blob){window.print();return;}
+          var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=cvFileName('png');
+          document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);
+        },'image/png');
+      }catch(e){window.print();}
+    };
+    img.onerror=function(){window.print();};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  window.__downloadCV=downloadCV;
+  document.getElementById('dlBtn').onclick=downloadCV;
   document.getElementById('pdfBtn').onclick=function(){window.print();};
 
   // ---------- photo upload (click button or the photo on the CV) ----------

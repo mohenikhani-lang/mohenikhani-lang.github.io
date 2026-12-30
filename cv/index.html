@@ -379,9 +379,9 @@
     experience:[], education:[], skills:[], languages:[], projects:[], certs:[]
   };
   var sample={
-    name:'Ayesha Khan', title:'Senior Software Engineer',
-    email:'ayesha.khan@email.com', phone:'+92 300 1234567', location:'Lahore, Pakistan',
-    website:'ayeshakhan.dev', linkedin:'linkedin.com/in/ayeshakhan',
+    name:'Fatma Khan', title:'Senior Software Engineer',
+    email:'fatma.khan@email.com', phone:'+92 300 1234567', location:'Lahore, Pakistan',
+    website:'fatmakhan.dev', linkedin:'linkedin.com/in/fatmakhan',
     summary:'Results-driven software engineer with 7+ years building reliable web and mobile applications. Specialises in scalable front-end architecture and offline-first apps, with a track record of shipping products used by 100k+ users.',
     experience:[
       {role:'Senior Software Engineer', company:'TechNova Solutions', start:'2021', end:'Present', location:'Lahore',
@@ -842,14 +842,19 @@
   }
 
   // ---------- mega thumbnail menu ----------
+  var THUMB_NAMES=['Fatma Khan','Muhammad Shoaib Khan','Ayesha Malik','Daniyal Morton','Sara Ahmed','Bilal Hassan',
+    'Olivia Wilson','Hamza Ali','Zainab Noor','Richard Sanchez','Ayaan Khan','Mariam Yousaf','Hiba Raza','Usman Tariq',
+    'Emma Brooks','Adeline Palmer','Noah Schumacher','Laiba Siddiqui','Rufus Stewart','Kiran Shah','Jamie Chastain',
+    'Areeba Fatima','Daniel Gallego','Nimra Javed','Samira Hadid'];
   function buildMega(){
     var grid=document.getElementById('megaGrid');grid.innerHTML='';
     var sub=document.querySelector('#mega .sub');if(sub)sub.textContent=templates.length+' professional designs — click one to use it';
-    templates.forEach(function(t){
+    templates.forEach(function(t,i){
       var card=document.createElement('div');card.className='thumb';card.setAttribute('data-id',t.id);
       var frame=document.createElement('div');frame.className='frame'+(t.id===curTpl?' active':'');
       var mini=document.createElement('div');mini.className='cvpage mini L-'+t.layout;
-      applyVars(mini,t);showPhoto=!!t.photo;mini.innerHTML=layoutHTML(t,data);
+      var dd=clone(data);dd.name=THUMB_NAMES[i%THUMB_NAMES.length];
+      applyVars(mini,t);showPhoto=!!t.photo;mini.innerHTML=layoutHTML(t,dd);
       frame.appendChild(mini);card.appendChild(frame);
       var nm=document.createElement('div');nm.className='nm';nm.textContent=t.name;card.appendChild(nm);
       card.onclick=function(){selectTpl(t.id);closeMega();if(window.__setEdit)window.__setEdit(true);};

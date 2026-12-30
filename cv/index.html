@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MSKM CV &amp; Resume Studio — Free Online Resume Builder (20+ Templates, No Sign-up)</title>
-<meta name="description" content="Build a professional CV or resume free online with MSKM CV &amp; Resume Studio by Hunarista. 24 professional templates — ATS, modern, executive, creative — live preview, works offline, download as PDF. No sign-up.">
+<title>MSKM CV &amp; Resume Studio — Free Online Resume Builder (46 Templates, Photo + Custom Edit)</title>
+<meta name="description" content="Build a professional CV or resume free online with MSKM CV &amp; Resume Studio by Hunarista. 46 professional templates — ATS, modern, executive, creative, photo designs — add your photo, edit any text directly on the CV, live preview, works offline, download as PDF. No sign-up.">
 <style>
   :root{
     --bg:#0e1322; --panel:#141b2e; --panel2:#1b2440; --line:#2a3454;
@@ -269,7 +269,7 @@
   <div class="stage">
     <div class="page-wrap"><div id="cv-page" class="cvpage"></div></div>
     <div class="mega" id="mega">
-      <div class="mhead"><div><h3>Choose a template</h3><div class="sub">28 professional designs — click one to use it</div></div><button class="btn" id="megaClose">✕ Close</button></div>
+      <div class="mhead"><div><h3>Choose a template</h3><div class="sub">46 professional designs — click one to use it</div></div><button class="btn" id="megaClose">✕ Close</button></div>
       <div class="grid" id="megaGrid"></div>
     </div>
   </div>
@@ -567,7 +567,7 @@
   function buildStrip(){
     var strip=document.getElementById('tstrip');
     var browse=document.createElement('button');
-    browse.className='browseBtn';browse.innerHTML='▦ Browse all 28 templates';
+    browse.className='browseBtn';browse.innerHTML='▦ Browse all '+templates.length+' templates';
     browse.onclick=openMega;
     strip.appendChild(browse);
     templates.forEach(function(t){
@@ -583,6 +583,7 @@
   // ---------- mega thumbnail menu ----------
   function buildMega(){
     var grid=document.getElementById('megaGrid');grid.innerHTML='';
+    var sub=document.querySelector('#mega .sub');if(sub)sub.textContent=templates.length+' professional designs — click one to use it';
     templates.forEach(function(t){
       var card=document.createElement('div');card.className='thumb';card.setAttribute('data-id',t.id);
       var frame=document.createElement('div');frame.className='frame'+(t.id===curTpl?' active':'');
